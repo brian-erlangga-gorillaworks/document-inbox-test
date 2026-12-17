@@ -1,0 +1,638 @@
+[
+  {
+    "target": "index.html?v=a&dialog=upload",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=upload",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=samples",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=samples",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=filters",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=filters",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=account",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=account",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=menu",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=menu",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=keys",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=keys",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d&view=Records",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d&view=Records",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&view=Exports",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&view=Exports",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&view=Activity",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&view=Activity",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&view=On%20hold",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&view=On%20hold",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&view=Trash",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&view=Trash",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d&view=Archive",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d&view=Archive",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=empty",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=empty",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=loading",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=loading",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&state=conflict",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&state=conflict",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=denied",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=denied",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&state=expired",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&state=expired",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=split",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=split",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 1
+    }
+  },
+  {
+    "target": "index.html?v=c&state=success",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=success",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=exporterror",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=exporterror",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&state=offline",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 28
+    }
+  },
+  {
+    "target": "index.html?v=b&state=offline",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 22
+    }
+  },
+  {
+    "target": "index.html?v=b",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 31
+    }
+  },
+  {
+    "target": "index.html?v=b",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 28
+    }
+  },
+  {
+    "target": "index.html?v=c",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=worst",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=worst",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&flow=review",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 24
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 28
+    }
+  },
+  {
+    "target": "index.html?v=d&flow=review",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 25
+    }
+  },
+  {
+    "target": "index.html?v=d&flow=review",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 25
+    }
+  },
+  {
+    "target": "index.html?v=b&state=duplicate&dialog=compare",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&state=duplicate&dialog=compare",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&dialog=region",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 3
+    }
+  },
+  {
+    "target": "index.html?v=c&dialog=region",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 4
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review&dialog=more",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&flow=review&dialog=more",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 1
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review&id=4&dialog=retry",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 28
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review&id=4&dialog=retry",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 26
+    }
+  },
+  {
+    "target": "index.html?v=d&state=worst",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=d&state=worst",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&flow=review&id=4&state=error",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 2
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review&id=4&state=error",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 6
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review&id=2&dialog=approve",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 1
+    }
+  },
+  {
+    "target": "index.html?v=a&flow=review&id=2&dialog=approve",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "compare.html",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "compare.html",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "scenarios.html",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "scenarios.html",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=held",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 2
+    }
+  },
+  {
+    "target": "index.html?v=c&state=held",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=race&dialog=menu",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 26
+    }
+  },
+  {
+    "target": "index.html?v=c&state=race&dialog=menu",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=stale",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=stale",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&dialog=logout",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=b&dialog=logout",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 1
+    }
+  },
+  {
+    "target": "index.html?v=c&dialog=hold",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&dialog=hold",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&dialog=reject",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&dialog=reject",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=sort",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=sort",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=saveview",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&dialog=saveview",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=confidence",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=c&state=confidence",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=archived",
+    "width": 390,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=archived",
+    "width": 1440,
+    "red": [],
+    "amber": {}
+  },
+  {
+    "target": "index.html?v=a&state=interrupted",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 3
+    }
+  },
+  {
+    "target": "index.html?v=a&state=interrupted",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 5
+    }
+  },
+  {
+    "target": "index.html?v=a&state=lines",
+    "width": 390,
+    "red": [],
+    "amber": {
+      "focus-unstable": 18
+    }
+  },
+  {
+    "target": "index.html?v=a&state=lines",
+    "width": 1440,
+    "red": [],
+    "amber": {
+      "focus-unstable": 21
+    }
+  }
+]

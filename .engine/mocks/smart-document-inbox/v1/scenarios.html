@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Folio · Scenario library</title><link rel="stylesheet" href="style.css"><style>body{background:#f7f8fa}main{max-width:840px;margin:auto;padding:28px 18px}a{color:#4638b9;text-decoration:none}h1{margin:22px 0 8px}label{margin:16px 0;display:block;font-weight:600}select{margin-top:7px;background:white!important}section{background:white;border-radius:13px;border:1px solid #dde1ea;overflow:hidden}section a{display:flex;align-items:center;gap:15px;border-bottom:1px solid #e2e5ed;padding:15px 18px;color:#192338}a:hover{background:#f0eeff}section small{display:block;font-size:13px;margin-top:3px}section span{margin-left:auto;color:#4c37b5}h2{margin:26px 0 10px;font-size:18px}</style></head>
+<body><main><a href="compare.html">← Compare designs</a><h1>Scenario library</h1><p>These simulated situations have separate browser storage. Use the account menu to reset a case. No original file leaves your device.</p><label>Workspace<select id="design"><option value="a">A · Register</option><option value="b">B · Desk</option><option value="c">C · Guided</option><option value="d">D · Ledger</option></select></label>
+<div id="cases"></div></main><script>
+let groups={'Review and collaborate':[
+['confidence','Review confidence thresholds','Compare low, medium and high confidence, then confirm uncertain values.'],
+['duplicate','Investigate a second scan','Compare the source documents before making a decision.'],
+['possible','Review a missing number','Check two invoices with different internal references.'],
+['conflict','Reconcile concurrent edits','Keep the team supplier and your own corrected total.'],
+['race','Handle an approval race','Select Approve to see a teammate finish first.'],
+['offline','Recover a private edit','Edit a field while disconnected. Reconnect and check the draft.'],
+['expired','Resume a session','Choose a seeded reviewer to sign in.'],
+['denied','Inspect a private record','Find a way back after opening another person’s private draft.']],
+'Documents and records':[
+['split','Split a twelve-page bundle','Test gaps and overlaps, then assign pages 1–3, 4–5 and 6–12.'],
+['lines','Review line items','Add a row, change amounts and review the arithmetic warning.'],
+['error','Recover a failed extraction','Retry processing, replace the file or continue manually.'],
+['held','Resume a hold','Inspect the reason and return the bill to review.'],
+['archived','Find an archive','Restore visibility without changing the approved version.'],
+['success','Continue after approval','Choose the next record or export the approved version.'],
+['exporterror','Recover an interrupted export','Generate the ZIP, then refresh and retry.'],
+['stale','Refresh a stale export','Generate a package after a simulated eligibility change.']],
+'Layout checks':[['empty','Empty inbox','Try the sample library.'],['loading','Loading queue','Finish loading to reveal the document list.'],['worst','Long supplier and 500 lines','Check wrapping, amounts, and paginated editing.']]};
+function populate(){let v=document.getElementById('design').value;document.getElementById('cases').innerHTML=Object.entries(groups).map(([n,rows])=>'<h2>'+n+'</h2><section>'+rows.map(([s,t,d])=>'<a href="index.html?v='+v+'&state='+s+(['duplicate','worst','error','offline','expired'].includes(s)?'&flow=review':'')+(s==='duplicate'?'&dialog=compare':'')+'"><div><b>'+t+'</b><small>'+d+'</small></div><span>Open →</span></a>').join('')+'</section>').join('')}
+document.querySelector('select').onchange=populate;populate()</script></body></html>

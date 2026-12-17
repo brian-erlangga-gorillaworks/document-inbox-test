@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'), {pathToFileURL}=require('url');
+(async()=>{const b=await chromium.launch(); for(let v of process.argv.slice(2)){let [variant,width,flow]=v.split('-');let w=+width||1440;let p=await b.newPage({viewport:{width:w,height:w<750?844:900}});p.on('pageerror',e=>console.log(v,e.message));await p.goto(pathToFileURL('index.html')+'?v='+variant+'&flow='+(flow||''));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:'previews/'+v+'.png'});await p.close()}await b.close()})()

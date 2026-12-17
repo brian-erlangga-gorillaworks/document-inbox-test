@@ -1,0 +1,194 @@
+[
+  {
+    "variant": "a",
+    "width": 320,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 375,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 390,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 768,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 1024,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 1440,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 1920,
+    "issues": []
+  },
+  {
+    "variant": "a",
+    "width": 2560,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 320,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 375,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 390,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 768,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 1024,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 1440,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 1920,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 2560,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 320,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 375,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 390,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 768,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 1024,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 1440,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 1920,
+    "issues": []
+  },
+  {
+    "variant": "c",
+    "width": 2560,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 320,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 375,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 390,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 768,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 1024,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 1440,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 1920,
+    "issues": []
+  },
+  {
+    "variant": "d",
+    "width": 2560,
+    "issues": []
+  },
+  {
+    "variant": "b",
+    "width": 390,
+    "kb": {
+      "count": 51,
+      "missing": []
+    }
+  },
+  {
+    "variant": "b",
+    "width": 1440,
+    "kb": {
+      "count": 110,
+      "missing": []
+    }
+  },
+  {
+    "variant": "a",
+    "width": 390,
+    "kb": {
+      "count": 50,
+      "missing": []
+    }
+  },
+  {
+    "variant": "a",
+    "width": 1440,
+    "kb": {
+      "count": 97,
+      "missing": []
+    }
+  }
+]

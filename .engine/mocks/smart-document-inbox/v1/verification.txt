@@ -1,0 +1,35 @@
+PASS Alpine a 1440
+PASS Alpine a 390
+PASS Alpine b 1440
+PASS Alpine b 390
+PASS Alpine c 1440
+PASS Alpine c 390
+PASS Alpine d 1440
+PASS Alpine d 390
+PASS J01 approval, J22 export and repeat download
+PASS J03 amount override
+PASS J04 manual reference
+PASS J05 split and invalid range
+PASS J08 retry
+PASS J10 link, undo and line item
+PASS J11 private draft and shared save
+PASS J12 reconcile conflict
+PASS J15 duplicate, reopen
+PASS J17 revision preserved
+PASS J18 hold, resume, reject and reopen
+PASS J19 trash and restore
+PASS J20 line search and saved filter
+PASS J21 next in queue
+PASS S09 export retry
+PASS J26 reconnect
+PASS J06 zero value
+PASS J06 credit note
+PASS J07 ambiguity
+PASS J09 risk thresholds
+PASS J13 another reviewer approved
+PASS J14 file and S02 invalid content
+PASS J16 possible duplicate
+PASS J24 refresh outdated selection
+PASS J25 cancel job
+PASS Reset and switch designs
+{"passed":34,"errors":[]}
