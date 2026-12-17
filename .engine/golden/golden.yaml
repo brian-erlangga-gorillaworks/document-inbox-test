@@ -1,0 +1,529 @@
+# Smart Document Inbox | VERSION 1 | owner approved 2026-12-16 | results pending
+# Scenario entries describe synthetic sources to create later. No documents or hidden answers are shipped here.
+# Each ID is independently selectable. Methods and tolerances are in docs/prd/acceptance.md.
+# All evidence is pending. Scenario paths specify behavior, not executable test commands.
+files:
+  - scenario: "J01 Clean invoice"
+    criteria: "AC01, AC02, AC03, AC06"
+    given: "New team. Northstar.pdf from Northstar Office Supplies Ltd. has INV-2026-00482, PO-8842, issued 2026-12-01, due 2026-12-31, CAD. Lines 4 × 250, 6 × 45 and 1 × 80."
+    path:
+      - "Select sample"
+      - "inspect lines"
+      - "approve"
+      - "reopen in second session"
+      - "export"
+    expect:
+      outcome: "One current v1, line amounts 1000.00, 270.00 and 80.00, subtotal 1350.00, tax 175.50 and total 1525.50. Dates, references, supplier, actor and three ordered rows agree across storage, the joined CSVs and JSON."
+  - scenario: "J02 Confident but incorrect"
+    criteria: "AC02, AC03"
+    given: "Misread.pdf prints INV-1042 and CAD 1650.00. The provider returns INV-1O42 at 61%, 1850.00 at 99%, missing tax, subtotal 1460.18. Printed tax is 189.82."
+    path:
+      - "Inspect full record"
+      - "correct number and total"
+      - "supply tax and link evidence"
+      - "approve"
+      - "reload"
+    expect:
+      outcome: "No automatic approval. Final INV-1042, 1650.00 and 189.82 are exact. Original errors, scores and missing observation survive beside reviewed evidence."
+  - scenario: "J03 Supplier arithmetic error"
+    criteria: "AC02, AC03"
+    given: "Mismatch.pdf prints and extracts 1000.00 subtotal, 130.00 tax, 1150.00 CAD total."
+    path:
+      - "Attempt approval"
+      - "enter whitespace"
+      - "justify difference"
+      - "change tax and undo"
+      - "reaffirm reason"
+      - "approve"
+    expect:
+      outcome: "First two attempts blocked. Changed operands invalidate the reason. Approved total stays 1150.00, calculated 1130.00, difference +20.00, attributed justification retained in history and export."
+  - scenario: "J04 Unrecognized contractor image"
+    criteria: "AC01, AC02, AC06"
+    given: "Unknown JPEG has supplier Elm Services, date 2026-11-04, CAD 450.00, no number, tax, due date, subtotal or table."
+    path:
+      - "Upload"
+      - "choose manual review"
+      - "try approval without reference"
+      - "confirm absent number"
+      - "acknowledge omissions"
+      - "save and reload"
+      - "approve"
+    expect:
+      outcome: "No invented extraction. One stable generated internal reference, null supplier number and omitted values, zero lines and 450.00 total. JSON null and empty CSV tax differ from explicit zero."
+  - scenario: "J05 One PDF, three invoices"
+    criteria: "AC01, AC03, AC05"
+    given: "Bundle.pdf has 12 pages. Page 12 supports invoice three."
+    path:
+      - "Try gaps and overlaps"
+      - "assign 1–3, 4–5 and 6–12"
+      - "confirm"
+      - "approve first"
+      - "hold second"
+      - "open third"
+    expect:
+      outcome: "Invalid mapping blocked. Three independently tracked children share one intact original. No parent approval. Third child page one maps to original six. Supporting page 12 remains accessible. Resplitting frozen."
+  - scenario: "J06 Credit and zero"
+    criteria: "AC02, AC03, AC06"
+    given: "Credit.pdf prints −250.00 CAD against an approved 1500.00 invoice. Warranty.png prints 0.00 CAD."
+    path:
+      - "Classify credit"
+      - "link original"
+      - "confirm sign"
+      - "approve"
+      - "try zero invoice before and after acknowledgement"
+      - "export"
+    expect:
+      outcome: "Two distinct records. Credit effect exactly −250.00, original unchanged, invoice effect 0.00 only after acknowledgement. Classification and optional link survive export."
+  - scenario: "J07 Locale ambiguity"
+    criteria: "AC02, AC03"
+    given: "Three invoices present 1.250,50 €, ¥125,050 identified as JPY, and $1,250.50 with 04/12/2026 and no locale."
+    path:
+      - "Review normalized suggestions"
+      - "attempt ambiguous approval"
+      - "explicitly select USD and 12 April"
+      - "approve separately"
+    expect:
+      outcome: "EUR 1250.50, JPY 125050 and USD 1250.50. Dollar sign and date require resolution. Store 2026-04-12 for the last. No combined currency total."
+  - scenario: "J08 Partial batch recovery"
+    criteria: "AC01, AC04"
+    given: "50 files include 43 valid, three transient first attempts, two encrypted PDFs, one corrupt PDF and one unsupported file."
+    path:
+      - "Upload"
+      - "leave page"
+      - "return"
+      - "wait for retries"
+      - "replace encrypted and corrupt files with distinct valid copies"
+      - "dismiss unsupported file"
+    expect:
+      outcome: "Initial per-file outcomes account for all 50. After retry 46 ready. After replacements 49 ready and one unsupported outcome. No second submission or lost work for successful siblings."
+checks:
+  - check: "J09 Risk thresholds"
+    kind: flow
+    criteria: "AC02, AC03, AC07"
+    given: "One invoice includes confidence values 95%, 94%, 80%, 79% and unscored observations on critical and noncritical fields."
+    path:
+      - "Open issues"
+      - "try grouped confirmation"
+      - "resolve remaining fields individually"
+      - "change a verified value"
+      - "approve"
+    expect:
+      outcome: "95% alone requests no action. Critical 94% and 80% require individual review. Noncritical medium can group. All 79% and unscored machine values require individual action. Edited value preserves original score."
+  - check: "J10 Edit source evidence"
+    kind: flow
+    criteria: "AC03, AC07"
+    given: "Two-page image PDF has the total linked to the subtotal and no purchase order region."
+    path:
+      - "Select wrong box"
+      - "focus total"
+      - "rotate and zoom"
+      - "reassign to page two"
+      - "draw and resize PO region"
+      - "undo resize"
+      - "save and reopen"
+    expect:
+      outcome: "Both directions focus the intended field. Corrected page and geometry meet the protocol tolerance. Previous evidence remains inspectable. Keyboard controls can reproduce the result."
+  - check: "J11 Cross-device private draft"
+    kind: flow
+    criteria: "AC04, AC05"
+    given: "Two seeded reviewers and a 60-line invoice."
+    path:
+      - "A edits line 60 on desktop"
+      - "wait for Saved privately"
+      - "close"
+      - "B opens record"
+      - "A resumes on mobile"
+      - "explicitly share"
+      - "B reloads"
+    expect:
+      outcome: "Only A can read the draft or see its note. B initially sees old values, then sees the exact shared line and one attributed shared event."
+  - check: "J12 Colliding edits"
+    kind: flow
+    criteria: "AC04"
+    given: "A and B load the same base. A edits supplier. B edits total."
+    path:
+      - "A saves"
+      - "B saves stale changes"
+      - "compare original, latest and private"
+      - "reconcile"
+      - "save again"
+    expect:
+      outcome: "B retains edits. No automatic merge. Resolved shared revision contains both intended edits with correct actors and bases. Repeat with same-field edits and explicit selection."
+  - check: "J13 Approval race"
+    kind: flow
+    criteria: "AC04, AC05"
+    given: "A and B review the same eligible version with separate private drafts."
+    path:
+      - "Synchronize approval requests"
+      - "retry the successful request after a lost response"
+      - "attempt stale shared save"
+    expect:
+      outcome: "One approval, current version and approval event. Winning replay returns the same identity. Losing user sees final status and retains private comparison, with no overwrite."
+  - check: "J14 Same bytes uploaded twice"
+    kind: flow
+    criteria: "AC01, AC04"
+    given: "Two browsers upload identical PDF bytes under different names concurrently."
+    path:
+      - "Synchronize uploads"
+      - "follow existing-document link"
+      - "repeat upload after trash"
+      - "restore"
+    expect:
+      outcome: "One logical source and one active review. No extra children. Trash offers restore. A repeated upload cannot bypass exact matching."
+  - check: "J15 Different scans, same number"
+    kind: flow
+    criteria: "AC02, AC04, AC05"
+    given: "Two scans share supplier, type and invoice number. Distinct binary digests."
+    path:
+      - "Open both before processing completes"
+      - "attempt simultaneous approval"
+      - "compare"
+      - "mark one duplicate"
+      - "reopen with reason"
+    expect:
+      outcome: "Unresolved pair cannot produce two approvals. Comparison links original evidence and status. Duplicate excluded from export. Reopening restores the duplicate gate and preserves history."
+  - check: "J16 Legitimate similar bills"
+    kind: flow
+    criteria: "AC02, AC05"
+    given: "Same supplier and total with different numbers. Another pair has no supplier number, equal dates, currencies and totals."
+    path:
+      - "Review recurring invoices"
+      - "inspect missing-number warning"
+      - "distinguish two legitimate invoices"
+      - "change key fields"
+    expect:
+      outcome: "Recurring invoices proceed. Missing-number pair warns regardless of generated references. New keys invalidate stale dispositions. No automatic rejection."
+  - check: "J17 Correct an exported invoice"
+    kind: flow
+    criteria: "AC04, AC05, AC06"
+    given: "Approved and exported INV-1042 v1 for 1500.00. Supplier sends a corrected 1350.00 invoice."
+    path:
+      - "Choose linked revision"
+      - "inspect differences"
+      - "approve v2"
+      - "export"
+      - "redownload v1"
+    expect:
+      outcome: "v1 remains current until v2 approval. Only v2 is current afterward. New package marks replacement, carries 1350.00 and prior exported ID. Old package digest and v1 values unchanged."
+  - check: "J18 Recover exceptions"
+    kind: flow
+    criteria: "AC05"
+    given: "One unreadable bill with a follow-up date and one incorrectly rejected bill."
+    path:
+      - "Hold first"
+      - "advance clock"
+      - "resume and replace"
+      - "reject second"
+      - "reopen with reason"
+      - "inspect team history"
+    expect:
+      outcome: "Due hold resurfaces. Neither excluded item can be exported. Recovery returns to review with prior reasons, timestamps, actors and source history intact."
+  - check: "J19 Archive and restore"
+    kind: flow
+    criteria: "AC05, AC06"
+    given: "Unapproved review, rejected record and exported current version."
+    path:
+      - "Trash and restore review"
+      - "archive rejected and approved records"
+      - "explicitly find archived"
+      - "restore visibility"
+    expect:
+      outcome: "Restore retains original work. Approved version cannot be trashed. Default active views hide archived items. Export history and version identities remain unchanged."
+  - check: "J20 Find an old purchase"
+    kind: flow
+    criteria: "AC06, AC07"
+    given: "Two invoices from last month, one containing ergonomic chair only in a line. A third match is older."
+    path:
+      - "Search phrase"
+      - "restrict dates"
+      - "save view"
+      - "open result"
+      - "return"
+      - "share filter URL with second user"
+    expect:
+      outcome: "Exactly the intended line match with explanation. Context restored. Personal view stays private. Shared URL applies authorized filters only. No private notes appear."
+  - check: "J21 Review a queue"
+    kind: flow
+    criteria: "AC06, AC07"
+    given: "Three eligible results with due dates, one unresolved hold and one rejected record."
+    path:
+      - "Filter and sort"
+      - "open first"
+      - "another reviewer resolves second"
+      - "approve first"
+      - "Review next"
+      - "finish"
+    expect:
+      outcome: "Next opens third in current sort in one action. Counts reconcile. No hold or terminal item included. Exhausted queue offers return or filter reset."
+  - check: "J22 Smart export across pages"
+    kind: flow
+    criteria: "AC04, AC06"
+    given: "65 current approved versions, 50 previously exported, 13 new and two corrections."
+    path:
+      - "Select all filtered pages"
+      - "inspect preview"
+      - "export default"
+      - "inspect package"
+      - "explicitly re-export one prior version"
+    expect:
+      outcome: "Default package has exactly 15 unique versions including two corrections. All rows join correctly and manifest counts and hashes match. Explicit repeat is separately attributed."
+  - check: "J23 Concurrent packaging"
+    kind: flow
+    criteria: "AC04, AC06, AC08"
+    given: "Two sessions confirm overlapping first exports."
+    path:
+      - "Race confirmations"
+      - "fail worker after staging"
+      - "resume or retry"
+      - "redownload after simulated lost response"
+    expect:
+      outcome: "Overlaps refresh before confirmation. Staged bytes are inaccessible. No failed package consumes eligibility. Exactly one first-export membership per version and stable bytes on recovery."
+  - check: "J24 Correction during packaging"
+    kind: flow
+    criteria: "AC04, AC05, AC06"
+    given: "A has staged an export containing v1. B has a valid v2 ready."
+    path:
+      - "Pause before publication"
+      - "approve v2"
+      - "resume export"
+      - "refresh selection"
+    expect:
+      outcome: "Unpublished stale package cannot complete. Reservation released. v2 eligible. No incorrect claim that v1 was delivered."
+  - check: "J25 Interrupted work"
+    kind: flow
+    criteria: "AC01, AC04, AC08"
+    given: "A batch is processing while a separate invoice has a saved private draft."
+    path:
+      - "Restart worker and database around commit"
+      - "retry timed-out submission"
+      - "deliver stale result after cancellation"
+      - "reopen"
+    expect:
+      outcome: "One outcome per active generation. No late resurrection. Stored source and draft unchanged. Stalled work reclaimed within 60 seconds once healthy."
+  - check: "J26 Session expiry and connection loss"
+    kind: flow
+    criteria: "AC02, AC04, AC07"
+    given: "A is editing on a phone with an acknowledged draft."
+    path:
+      - "Lose connection"
+      - "edit"
+      - "retry"
+      - "expire session"
+      - "sign back in as A"
+      - "resume"
+      - "sign out and open as B"
+    expect:
+      outcome: "Open tab retains pending work and never reports false success. Reauthentication permits reconciliation. B cannot retrieve A’s draft from UI, prior navigation or server."
+  - check: "J27 Full phone workflow"
+    kind: flow
+    criteria: "AC01, AC02, AC03, AC06, AC07"
+    given: "A phone user receives a two-invoice PDF and a second scan of one bill."
+    path:
+      - "Upload"
+      - "split"
+      - "edit lines and regions"
+      - "compare duplicate"
+      - "resolve"
+      - "approve"
+      - "export and reopen history"
+    expect:
+      outcome: "Tasks complete without a desktop. Keyboard, orientation changes and touch selection preserve work. Persisted evidence and package match desktop expectations."
+  - check: "S01 Input limits"
+    kind: states
+    criteria: "AC01"
+    given: "Valid synthetic files at, below and above each boundary."
+    path:
+      - "Test 99, 100 and 101 files"
+      - "vary individual and total bytes by one"
+      - "test 99, 100 and 101 PDF pages"
+      - "test 499, 500 and 501 lines"
+    expect:
+      outcome: "Accept inclusive limits of 100 files, 25 MB each, 500 MB total, 100 pages and 500 lines. Identify overages with removal, replacement or split actions. No silent truncation."
+  - check: "S02 Invalid files and exhausted retries"
+    kind: states
+    criteria: "AC01, AC08"
+    given: "Empty, mislabeled, corrupted and encrypted files, valid PNG, JPEG and PDF, interrupted upload, permanently stalled reader and unknown digest."
+    path:
+      - "Submit mixed files"
+      - "cancel or reselect transfer"
+      - "retry stalled reader after 5 s and 30 s"
+      - "exhaust"
+      - "choose manual entry or replacement"
+    expect:
+      outcome: "Specific explanation and recovery per outcome. No automatic loop. Invalid content cannot enter review. A valid unknown file bypasses retries. Successful files stay available."
+  - check: "S03 Approval guard matrix"
+    kind: states
+    criteria: "AC02, AC03"
+    given: "Valid invoice with one changed input per trial."
+    path:
+      - "Remove each essential"
+      - "try invalid date, missing type, unsupported type, negative invoice, zero credit and unsupported precision"
+      - "try UI and server approval"
+      - "correct"
+    expect:
+      outcome: "Each invalid submission leaves no approved version or approval event. Each blocker identifies the field and resolution. Absence declaration alone can replace a missing supplier number."
+  - check: "S04 Money precision boundaries"
+    kind: scenario
+    criteria: "AC02, AC03"
+    given: "Independent JPY, CAD and KWD cases, decimal quantity 1.5 and price 2.35 in CAD."
+    path:
+      - "Compare exact subtotal"
+      - "try one and two minor units difference"
+      - "remove tax"
+      - "override then export"
+    expect:
+      outcome: "Rounded CAD line is 3.53. One minor unit passes, two require a reason for every currency. Missing tax yields incomplete arithmetic. Signed exported values and decimal precision match exactly."
+  - check: "S05 Resplit and failed revision"
+    kind: states
+    criteria: "AC03, AC04, AC05"
+    given: "Unapproved bundle with shared edits, plus a current approved invoice."
+    path:
+      - "Attempt resplit"
+      - "cancel"
+      - "confirm revised selection"
+      - "inspect prior work"
+      - "initiate same-source correction"
+      - "reject it"
+      - "request another correction"
+    expect:
+      outcome: "Cancel loses nothing. Revised selection retains original pages and prior edits for deliberate transfer. Rejected correction leaves prior authority intact. Concurrent second open correction blocked with a link."
+  - check: "S06 Distinct occurrence and shared transitions"
+    kind: scenario
+    criteria: "AC04, AC05"
+    given: "Probable pair confirmed as separate by independent expected answers, and a stale review tab."
+    path:
+      - "Attempt distinct without reason"
+      - "justify pair"
+      - "approve both"
+      - "race hold, rejection, trash and approval on another record"
+    expect:
+      outcome: "Only the justified pair can coexist. Every race has one valid transition from the contested revision. Losing tab shows latest state with recoverable draft and unchanged audit trail."
+  - check: "S07 Private draft conflict"
+    kind: states
+    criteria: "AC04, AC07"
+    given: "Same user opens two devices. A second user owns a separate saved view."
+    path:
+      - "Write drafts against same base"
+      - "retry after timeout"
+      - "select latest or personal changes"
+      - "discard after confirmation"
+      - "switch identities"
+    expect:
+      outcome: "No private lost update. First conflicting draft remains recoverable until resolved. No repeated shared event and no cross-user private data or saved view."
+  - check: "S08 Search boundaries and empty screens"
+    kind: states
+    criteria: "AC06, AC07"
+    given: "Records with matching supplier, PO, reference, shared note, header, filename and lines, equal dates, nulls and mixed currencies."
+    path:
+      - "Search each location"
+      - "combine filters"
+      - "page through ties"
+      - "sort by amount"
+      - "clear empty results"
+      - "remove a saved view"
+    expect:
+      outcome: "Exact independently seeded result IDs. No missing or repeated rows across stable pages. Currency selection required for amount comparison. Clear filters restores results. Empty inbox offers samples or upload."
+  - check: "S09 Export failure and historical access"
+    kind: states
+    criteria: "AC06, AC08"
+    given: "No eligible versions, then a version with commas, quotes, line breaks and international characters in its data."
+    path:
+      - "Open empty preview"
+      - "include eligible row"
+      - "force object write failure"
+      - "retry"
+      - "parse independently"
+      - "temporarily interrupt download"
+    expect:
+      outcome: "Explain exclusions. Failed run consumes no version. CSV and JSON round-trip strings and ordered IDs. Retry succeeds once. Download interruption preserves completed history with a retry action."
+  - check: "S10 Reachable state inventory"
+    kind: states
+    criteria: "AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08, AC09"
+    given: "Every implemented route, dialog, control and transition."
+    path:
+      - "Inventory empty, loading, partial, stale, error, offline, timeout, success, denied, unavailable preview and cancelled states"
+      - "exercise each recovery"
+    expect:
+      outcome: "Every reachable state shows truthful status and an accessible next action. No dead end, false success or data loss. Attach coverage map and add missing cases before sign-off."
+  - check: "S11 Provider interchange"
+    kind: scenario
+    criteria: "AC01, AC03"
+    given: "The same known document under two names, plus a new digest under the original name and an independent alternate adapter."
+    path:
+      - "Replay by digest and pages"
+      - "substitute pending and terminal responses"
+      - "cancel"
+      - "supply invalid box and unscored value"
+    expect:
+      outcome: "Renaming leaves observations unchanged. Unknown bytes never receive the old answer. Alternate adapter requires no review logic change. Malformed evidence opens manual linking. No invented confidence."
+  - check: "Q01 Timed usability"
+    kind: ux
+    criteria: "AC07"
+    given: "Five independent evaluators on desktop and phone using unfamiliar inputs."
+    path:
+      - "Run the first-attempt protocol in acceptance.md"
+      - "record errors and assistance"
+    expect:
+      outcome: "At least four of five per device per task within 30 s clean, 90 s three corrections and 10 s reference search. No critical error. Action budgets 3, 1, 1 and 2 for upload, next, evidence and resume."
+  - check: "Q02 Visual review"
+    kind: ux
+    criteria: "AC07"
+    given: "All specified widths, browsers, long-content and error states."
+    path:
+      - "Inspect captured states and transitions"
+      - "rotate phone"
+      - "open keyboard"
+      - "test zoom and reduced motion"
+    expect:
+      outcome: "No unintended page overflow, clipping, overlap, hidden action, shifting target, misaligned financial column or displaced evidence. Independent visual report required."
+  - check: "Q03 Accessible completion"
+    kind: ux
+    criteria: "AC07"
+    given: "All core tasks in recorded browser and assistive-technology matrix."
+    path:
+      - "Audit applicable WCAG 2.2 A and AA criteria"
+      - "complete keyboard review, split, region edits, conflict recovery and export"
+      - "conduct screen-reader passes"
+    expect:
+      outcome: "Zero applicable failures. Results include manual evidence for focus, keyboard, contrast, reflow, live announcements, labels and non-drag alternatives."
+  - check: "Q04 Performance and contention"
+    kind: scenario
+    criteria: "AC01, AC04, AC06, AC08"
+    given: "Reference load from acceptance.md with 100,000 records and 20 concurrent reviewers."
+    path:
+      - "Measure 200 or more samples per metric"
+      - "run two batches"
+      - "repeat each race 50 times"
+    expect:
+      outcome: "Search p95 below 500 ms. Inbox, preview and durable autosave p95 at most 2 s. Feedback p95 at most 200 ms. Valid batch meets 120 s budget. Zero integrity violations."
+  - check: "Q05 Sealed evaluation"
+    kind: scenario
+    criteria: "AC01, AC02, AC03, AC04, AC05, AC06, AC09"
+    given: "Independent custodian freezes 12 or more unseen synthetic sources and hidden expected results before evaluation."
+    path:
+      - "Record candidate and manifest digests"
+      - "run ordinary UI and provider boundary"
+      - "independently inspect observations, persistence, history and downloads"
+    expect:
+      outcome: "All withheld cases pass under acceptance.md. Exact answers and ordered rows, normalized edges within 0.002 and overlays within 2 CSS px. No hidden answers or scoring logic exposed to the builder. Missing custody or evidence stays pending."
+  - check: "Q06 Portable persistence"
+    kind: scenario
+    criteria: "AC01, AC04, AC08"
+    given: "Fresh local environment with no cloud accounts or external services."
+    path:
+      - "Initialize local services"
+      - "create shared edits, draft, approval and export"
+      - "restart with persistent volumes"
+      - "sign in from another client"
+    expect:
+      outcome: "All committed state, source digests, audit identities, draft isolation and prior package bytes survive. Recovery requires no Azure service, account or login."
+  - check: "Q07 Independent final readback"
+    kind: scenario
+    criteria: "AC09"
+    given: "Frozen candidate, completed case reports and the route inventory."
+    path:
+      - "Verify isolated results for J01 through Q06"
+      - "inspect shuffled automated reruns"
+      - "reconcile route inventory and human evidence with the exact candidate"
+    expect:
+      outcome: "All preceding cases including blind and human gates pass. Incomplete or mismatched evidence remains pending. No earlier or partial pass is substituted."
